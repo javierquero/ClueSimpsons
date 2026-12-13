@@ -86,13 +86,14 @@ class ClueAppTests(unittest.TestCase):
         self.page.mouse.up()
 
         self.assertEqual(own_cell.inner_text(), "✔️")
+        self.assertEqual(other_cell.inner_text(), "👁️")
         self.assertEqual(
             [row.locator("td").nth(i).inner_text() for i in range(1, 5)],
-            ["✔️", "❌", "❌", "❌"]
+            ["✔️", "❌", "👁️", "❌"]
         )
 
         other_cell.click()
-        self.assertEqual(other_cell.inner_text(), "👁️")
+        self.assertEqual(other_cell.inner_text(), "❌")
         self.assertEqual(own_cell.inner_text(), "✔️")
 
     def test_quick_guide_is_automatic_only_once(self):
