@@ -460,6 +460,7 @@
     function startCellLongPress(event, card, playerIdx) {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
       if (playerIdx === 0 && gameState.handLocked) return;
+      if (gameState.matrix[`${card}_0`] === 2 || gameState.matrix[`${card}_0`] === 8) return;
       cancelCellLongPress();
       longPressKey = `${card}_${playerIdx}`;
       longPressTimer = setTimeout(() => {
@@ -1093,7 +1094,9 @@
               } else if (isMyCard && pIdx !== 0) {
                 st = getStateInfo(stateCode === 0 ? 1 : stateCode);
                 cursorClass = 'cursor-pointer';
-                interactionHandlers = `role="button" tabindex="0" onclick="handleCellClick('${card}', ${pIdx})" onkeydown="handleCellKeydown(event, '${card}', ${pIdx})" onpointerdown="startCellLongPress(event, '${card}', ${pIdx})" onpointerup="cancelCellLongPress()" onpointercancel="cancelCellLongPress()" onpointerleave="cancelCellLongPress()" oncontextmenu="return false"`;
+                // En las cartas propias se conserva el toque normal para 👁️,
+                // pero no se permite el toque largo que reasigna la propiedad.
+                interactionHandlers = `role="button" tabindex="0" onclick="handleCellClick('${card}', ${pIdx})" onkeydown="handleCellKeydown(event, '${card}', ${pIdx})" oncontextmenu="return false"`;
               } else {
                 st = getStateInfo(stateCode); cursorClass = 'cursor-pointer';
                 interactionHandlers = `role="button" tabindex="0" onclick="handleCellClick('${card}', ${pIdx})" onkeydown="handleCellKeydown(event, '${card}', ${pIdx})" onpointerdown="startCellLongPress(event, '${card}', ${pIdx})" onpointerup="cancelCellLongPress()" onpointercancel="cancelCellLongPress()" onpointerleave="cancelCellLongPress()" oncontextmenu="return false"`;
