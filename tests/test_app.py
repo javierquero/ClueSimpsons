@@ -72,6 +72,29 @@ class ClueAppTests(unittest.TestCase):
         self.page.evaluate("undoLastAction()")
         self.assertEqual([row.locator("td").nth(i).inner_text() for i in range(1, 5)], ["❌", "", "", ""])
 
+    def test_long_press_on_my_card_preserves_ownership_and_tap_marks_eye(self):
+        self.start_game()
+        card = self.page.evaluate("""() => ALL_CARDS_FLAT.find(name => gameState.matrix[`${name}_0`] === 2)""")
+        row = self.page.locator("#table-body tr").filter(has_text=card)
+        own_cell = row.locator("td").nth(1)
+        other_cell = row.locator("td").nth(2)
+
+        box = other_cell.bounding_box()
+        self.page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        self.page.mouse.down()
+        self.page.wait_for_timeout(650)
+        self.page.mouse.up()
+
+        self.assertEqual(own_cell.inner_text(), "✔️")
+        self.assertEqual(
+            [row.locator("td").nth(i).inner_text() for i in range(1, 5)],
+            ["✔️", "❌", "❌", "❌"]
+        )
+
+        other_cell.click()
+        self.assertEqual(other_cell.inner_text(), "👁️")
+        self.assertEqual(own_cell.inner_text(), "✔️")
+
     def test_quick_guide_is_automatic_only_once(self):
         self.page.get_by_text("¡Empezar Juego!").click()
         required = int(self.page.locator("#my-cards-count-select").input_value())
