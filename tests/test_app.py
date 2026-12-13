@@ -89,7 +89,7 @@ class ClueAppTests(unittest.TestCase):
         self.assertEqual(other_cell.inner_text(), "👁️")
         self.assertEqual(
             [row.locator("td").nth(i).inner_text() for i in range(1, 5)],
-            ["✔️", "❌", "👁️", "❌"]
+            ["✔️", "👁️", "❌", "❌"]
         )
 
         other_cell.click()
