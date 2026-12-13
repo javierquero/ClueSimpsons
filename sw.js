@@ -8,7 +8,7 @@ const ASSETS = [
   './styles.css',
   './styles.css?v=101',
   './js/app.js',
-  './js/app.js?v=72',
+  './js/app.js?v=104',
   './js/online.js',
   './js/online.js?v=103',
   './manifest.json',
