@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="Clue Simpsons">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="tailwind.css">
-  <link rel="stylesheet" href="styles.css?v=72">
+  <link rel="stylesheet" href="styles.css?v=73">
 </head>
 <body class="bg-amber-100 text-slate-800 font-sans overflow-x-hidden">
 
@@ -384,11 +384,20 @@
           <h2 class="text-base font-extrabold text-slate-800 sheet-title">Nueva Suposición</h2>
           <button onclick="closeGuessModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl">&times;</button>
         </div>
-        <!-- Cartas seleccionadas (solo display) -->
-        <div class="bg-yellow-50 border border-yellow-300 rounded-lg p-3 space-y-1 text-sm">
-          <div class="flex justify-between"><span class="text-slate-500 font-bold">👤</span><span id="guess-display-suspect" class="font-semibold text-slate-800">—</span></div>
-          <div class="flex justify-between"><span class="text-slate-500 font-bold">🔪</span><span id="guess-display-weapon" class="font-semibold text-slate-800">—</span></div>
-          <div class="flex justify-between"><span class="text-slate-500 font-bold">🏠</span><span id="guess-display-place" class="font-semibold text-slate-800">—</span></div>
+        <!-- Cartas seleccionadas: imágenes en horizontal con leyenda -->
+        <div class="guess-cards-preview" aria-label="Cartas de la suposición">
+          <div class="guess-card-preview">
+            <img id="guess-image-suspect" class="guess-card-image" alt="Sospechoso">
+            <span id="guess-display-suspect" class="guess-card-caption">—</span>
+          </div>
+          <div class="guess-card-preview">
+            <img id="guess-image-weapon" class="guess-card-image" alt="Arma">
+            <span id="guess-display-weapon" class="guess-card-caption">—</span>
+          </div>
+          <div class="guess-card-preview">
+            <img id="guess-image-place" class="guess-card-image" alt="Lugar">
+            <span id="guess-display-place" class="guess-card-caption">—</span>
+          </div>
         </div>
         <input type="hidden" id="guess-suspect">
         <input type="hidden" id="guess-weapon">
@@ -445,6 +454,6 @@
       Desbloquear Pantalla
     </button>
   </div>
-  <script src="js/app.js?v=72" defer></script>
+  <script src="js/app.js?v=73" defer></script>
 </body>
 </html>
