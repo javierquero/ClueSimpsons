@@ -106,6 +106,52 @@
       animation: pulseEnvelopeScale 1s infinite ease-in-out !important;
     }
 
+    /* ── Vista horizontal de las tres cartas de una suposición ── */
+    .guess-cards-preview {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: 10px;
+      padding: 10px 8px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+    }
+    .guess-card-preview {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      text-align: center;
+    }
+    .guess-card-image {
+      display: block;
+      width: 100%;
+      max-width: 82px;
+      aspect-ratio: 2 / 3;
+      object-fit: contain;
+      border: 1px solid #eab308;
+      border-radius: 7px;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,.12);
+    }
+    .guess-card-image[hidden] { display: none; }
+    .guess-card-caption {
+      width: 100%;
+      color: #1e293b;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 420px) {
+      .guess-cards-preview { gap: 6px; padding: 8px 5px; }
+      .guess-card-image { max-width: 72px; }
+      .guess-card-caption { font-size: 10px; }
+    }
+
     /* ── BOTTOM SHEET (mobile modals) ── */
     .bottom-sheet {
       position: fixed;
