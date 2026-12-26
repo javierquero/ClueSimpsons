@@ -5,29 +5,6 @@
       places:   ["Asilo Springfield","Bolerama","El Calabozo del Androide","Casa de los Simpsons","Estudios Krustylu","El Holandés Frito","Kwik-E-Mart","Mansión Burns","Planta Nuclear"]
     };
     const ALL_CARDS_FLAT = [...CARDS.suspects, ...CARDS.weapons, ...CARDS.places];
-    const CARD_IMAGE_FILES = {
-      "Coronel Mostaza": "Mostaza.png",
-      "Profesor Moradillo": "Moradillo.png",
-      "Sr. Verdi": "Verdi.png",
-      "Sra. Azulino": "Azulino.png",
-      "Srita. Escarlata": "Escarlata.png",
-      "Sra. Blanco": "Blanco.png",
-      "Collar": "Collar.png",
-      "Barra de Plutonio": "BarradePlutonio.png",
-      "Honda": "Honda.png",
-      "Saxofón": "Saxofon.png",
-      "Guante extensible": "GuanteExtensible.png",
-      "Dona envenenada": "DonaEnvenenada.png",
-      "Asilo Springfield": "AsiloSpringfield.png",
-      "Bolerama": "Bolerama.png",
-      "El Calabozo del Androide": "ElCalabozodelAndroide.png",
-      "Casa de los Simpsons": "CasadelosSimpsons.png",
-      "Estudios Krustylu": "EstudiosKrustilu.png",
-      "El Holandés Frito": "ELHolandesFrito.png",
-      "Kwik-E-Mart": "KwikEMart.png",
-      "Mansión Burns": "MansionBurns.png",
-      "Planta Nuclear": "PlantaNuclear.png"
-    };
     const CARD_CATEGORY = {};
     CARDS.suspects.forEach(c => CARD_CATEGORY[c] = 'suspect');
     CARDS.weapons.forEach(c  => CARD_CATEGORY[c] = 'weapon');
@@ -886,7 +863,7 @@
       caption.textContent = card || '—';
       image.alt = card || 'Carta sin seleccionar';
       image.hidden = !card;
-      image.src = card ? `Cartas/${CARD_IMAGE_FILES[card] || 'Dorso.png'}` : '';
+      image.src = card ? (CARD_IMAGE[card] || 'Cartas/Dorso.png') : '';
     }
 
     function updateGuessCardPreviews() {
@@ -1192,7 +1169,7 @@
     // Habilita la instalación y el uso sin conexión de la aplicación.
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=73', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=74', { updateViaCache: 'none' })
           .then(watchForAppUpdates)
           .catch(error => console.warn('No se pudo registrar el Service Worker:', error));
       });
