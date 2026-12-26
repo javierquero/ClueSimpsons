@@ -1169,7 +1169,7 @@
     // Habilita la instalación y el uso sin conexión de la aplicación.
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=74', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=75', { updateViaCache: 'none' })
           .then(watchForAppUpdates)
           .catch(error => console.warn('No se pudo registrar el Service Worker:', error));
       });
