@@ -5,6 +5,29 @@
       places:   ["Asilo Springfield","Bolerama","El Calabozo del Androide","Casa de los Simpsons","Estudios Krustylu","El Holandés Frito","Kwik-E-Mart","Mansión Burns","Planta Nuclear"]
     };
     const ALL_CARDS_FLAT = [...CARDS.suspects, ...CARDS.weapons, ...CARDS.places];
+    const CARD_IMAGE_FILES = {
+      "Coronel Mostaza": "Mostaza.png",
+      "Profesor Moradillo": "Moradillo.png",
+      "Sr. Verdi": "Verdi.png",
+      "Sra. Azulino": "Azulino.png",
+      "Srita. Escarlata": "Escarlata.png",
+      "Sra. Blanco": "Blanco.png",
+      "Collar": "Collar.png",
+      "Barra de Plutonio": "BarradePlutonio.png",
+      "Honda": "Honda.png",
+      "Saxofón": "Saxofon.png",
+      "Guante extensible": "GuanteExtensible.png",
+      "Dona envenenada": "DonaEnvenenada.png",
+      "Asilo Springfield": "AsiloSpringfield.png",
+      "Bolerama": "Bolerama.png",
+      "El Calabozo del Androide": "ElCalabozodelAndroide.png",
+      "Casa de los Simpsons": "CasadelosSimpsons.png",
+      "Estudios Krustylu": "EstudiosKrustilu.png",
+      "El Holandés Frito": "ELHolandesFrito.png",
+      "Kwik-E-Mart": "KwikEMart.png",
+      "Mansión Burns": "MansionBurns.png",
+      "Planta Nuclear": "PlantaNuclear.png"
+    };
     const CARD_CATEGORY = {};
     CARDS.suspects.forEach(c => CARD_CATEGORY[c] = 'suspect');
     CARDS.weapons.forEach(c  => CARD_CATEGORY[c] = 'weapon');
@@ -856,14 +879,28 @@
       renderAll();
     }
 
+    function updateGuessCardPreview(category, card) {
+      const image = document.getElementById(`guess-image-${category}`);
+      const caption = document.getElementById(`guess-display-${category}`);
+      if (!image || !caption) return;
+      caption.textContent = card || '—';
+      image.alt = card || 'Carta sin seleccionar';
+      image.hidden = !card;
+      image.src = card ? `Cartas/${CARD_IMAGE_FILES[card] || 'Dorso.png'}` : '';
+    }
+
+    function updateGuessCardPreviews() {
+      updateGuessCardPreview('suspect', guessSelection.suspect);
+      updateGuessCardPreview('weapon', guessSelection.weapon);
+      updateGuessCardPreview('place', guessSelection.place);
+    }
+
     function openGuessModal() {
       if (!gameState.players.length) return;
       document.getElementById('guess-suspect').value = guessSelection.suspect;
       document.getElementById('guess-weapon').value  = guessSelection.weapon;
       document.getElementById('guess-place').value   = guessSelection.place;
-      document.getElementById('guess-display-suspect').textContent = guessSelection.suspect || '—';
-      document.getElementById('guess-display-weapon').textContent  = guessSelection.weapon  || '—';
-      document.getElementById('guess-display-place').textContent   = guessSelection.place   || '—';
+      updateGuessCardPreviews();
       document.getElementById('guess-nobody').checked = false;
       renderGuessResponses();
       const modalHistory = document.getElementById('guess-modal-history');
@@ -1155,7 +1192,7 @@
     // Habilita la instalación y el uso sin conexión de la aplicación.
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=72', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=73', { updateViaCache: 'none' })
           .then(watchForAppUpdates)
           .catch(error => console.warn('No se pudo registrar el Service Worker:', error));
       });
