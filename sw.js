@@ -1,4 +1,4 @@
-const CACHE_NAME = 'clue-simpsons-v72';
+const CACHE_NAME = 'clue-simpsons-v73';
 const APP_SHELL = './index.html';
 
 const ASSETS = [
